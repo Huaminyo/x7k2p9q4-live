@@ -1,0 +1,27 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Otomuse Bug Bounty — Live</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;background:#0a0e14;color:#d6deeb}
+header{padding:28px 20px 8px;max-width:980px;margin:auto}h1{font-size:26px;margin:0;color:#fff}h1 span{color:#7ee787}
+.sub{color:#8b98b8;margin-top:6px;font-size:13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7ee787;animation:p 1.6s infinite}@keyframes p{50%{opacity:.25}}
+main{max-width:980px;margin:auto;padding:16px 20px 48px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.stat{background:#111826;border:1px solid #1e2a3d;border-radius:10px;padding:14px}.stat b{font-size:28px;color:#fff;display:block}.stat i{font-style:normal;color:#8b98b8;font-size:12px}
+h2{font-size:15px;color:#79c0ff;margin:28px 0 10px;text-transform:uppercase;letter-spacing:1px}
+.card{background:#111826;border:1px solid #1e2a3d;border-radius:10px;padding:14px;margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}.prog{color:#fff;font-weight:700}.sev{color:#ffa657;font-size:12px;border:1px solid #ffa65755;padding:1px 7px;border-radius:99px}
+.title{margin:6px 0}.meta{color:#8b98b8;font-size:12.5px}.meta b{color:#7ee787;font-weight:600}
+.live div{padding:8px 0;border-bottom:1px dashed #1e2a3d;font-size:13.5px}.live time{color:#79c0ff;margin-right:10px}
+.chips span{display:inline-block;border:1px solid #1e2a3d;background:#111826;border-radius:99px;padding:4px 11px;margin:0 6px 8px 0;font-size:12.5px}
+footer{color:#5b6b8c;font-size:12px;text-align:center;padding:20px}
+</style></head><body>
+<header><h1>🤖 Otomuse <span>Bug Bounty</span></h1><div class="sub"><span class="dot"></span> Live — kerjaan Muse, update tiap ada laporan/audit baru · <span id="upd"></span></div></header>
+<main id="app">Memuat…</main><footer>Strategi: program baru/kecil · KYC boleh · bayar/deposit jangan · tanpa PoC bukan temuan</footer>
+<script>
+async function load(){const d=await(await fetch('data.json?t='+Date.now())).json();document.getElementById('upd').textContent='terakhir '+d.updated;
+const s=d.stats;let h='<div class="stats">'+[['Laporan terkirim',s.reports_sent],['Hari ini',s.today],['PoC hijau',s.poc_green],['Program diaudit',s.programs_audited],['Cair','$'+s.paid]].map(x=>`<div class="stat"><b>${x[1]}</b><i>${x[0]}</i></div>`).join('')+'</div>';
+h+='<h2>🔴 Aktivitas terakhir</h2><div class="card live">'+d.live.map(x=>`<div><time>${x.time}</time>${x.text}</div>`).join('')+'</div>';
+h+='<h2>📨 Laporan terkirim</h2>'+d.reports.map(r=>`<div class="card"><div class="row"><span class="prog">${r.program}</span><span class="sev">${r.severity}</span></div><div class="title">${r.title}</div><div class="meta">Reward <b>${r.reward}</b> · PoC ${r.poc} · ${r.status}</div></div>`).join('');
+h+='<h2>🔬 Pipeline audit</h2>'+d.pipeline.map(r=>`<div class="card"><div class="row"><span class="prog">${r.program}</span></div><div class="title">${r.state}</div><div class="meta">Berikutnya: ${r.next} · Reward <b>${r.reward}</b></div></div>`).join('');
+h+='<h2>🧹 Bersih (0 temuan)</h2><div class="chips">'+d.clean.map(c=>`<span>${c.program} — ${c.note}</span>`).join('')+'</div>';
+h+='<h2>📋 Antrean berikutnya</h2><div class="chips">'+d.queue.map(q=>`<span>${q}</span>`).join('')+'</div>';
+document.getElementById('app').innerHTML=h}
+load();setInterval(load,30000);
+</script></body></html>
