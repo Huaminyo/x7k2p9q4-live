@@ -1,5 +1,5 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Otomuse Live — Garapan & Bug Bounty</title>
+<title>Live Monitor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#101828;--mut:#667085;--line:#eaecf0;--acc:#067647;--accbg:#ecfdf3;--blue:#175cd3;--amber:#b54708;--red:#b42318}
@@ -33,19 +33,20 @@ footer{color:var(--mut);font-size:12.5px;text-align:center;padding:24px}
 @media(max-width:560px){.feed time{min-width:70px}.stat b{font-size:23px}}
 </style></head><body>
 <header><div class="wrap">
-<div class="hbar"><div class="logo">🤖</div><div><h1>Otomuse Live</h1><div class="sub">Garapan loop & bug bounty · <span id="upd"></span></div></div>
+<div class="hbar"><div class="logo">🤖</div><div><h1>Live Monitor</h1><div class="sub">Garapan loop & bug bounty · <span id="upd"></span></div></div>
 <div class="live"><span class="dot"></span>LIVE</div></div>
 <nav id="tabs"></nav></div></header>
 <main class="wrap" id="app">Memuat…</main>
-<footer>Loop 24/7 A→B→C→D→E→F→G→K · gratis saja, bayar skip · bug bounty tanpa PoC bukan temuan · refresh otomatis 30 detik</footer>
+<footer>Loop 24/7 A→B→C→D→E→F→G→K · gratis saja, bayar skip · bug bounty tanpa PoC bukan temuan · refresh otomatis 10 detik</footer>
 <script>
-let tab='home',BB=null,G=null;
+let tab='home',BB=null,G=null,FEED=[];
 const tabs=[['home','Ringkasan'],['A','A · Testnet'],['B','B · Points'],['C','C · NFT'],['D','D · MiniApp'],['E','E · Giveaway'],['F','F · Claim'],['G','G · Trading'],['K','K · Kerjaan'],['bb','Bug Bounty']];
 const stat=x=>`<div class="stat"><b>${x[1]}</b><i>${x[0]}</i></div>`;
 function render(){document.getElementById('tabs').innerHTML=tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';render();window.scrollTo(0,0)">${t[1]}</button>`).join('');
 const el=document.getElementById('app');if(!BB||!G)return;document.getElementById('upd').textContent='update '+G.updated;
 if(tab==='home'){const L=G.loop;let h='<div class="stats">'+[['Loop cycle',L.cycle],['Kategori berikutnya',L.next],['Garapan terindeks',G.items.length],['Laporan bounty',BB.stats.reports_sent],['Cair bounty','$'+BB.stats.paid]].map(stat).join('')+'</div>';
 h+=`<h2>Loop sekarang</h2><div class="card"><div class="title">Cycle <b>${L.cycle}</b> · berikutnya kategori <b>${L.next}</b></div><div class="meta">${L.note}</div></div>`;
+h+='<h2>Aktivitas real-time</h2><div class="card feed">'+FEED.map(x=>`<div><time>${x.time} WIB</time><span><b>${x.tag}</b> — ${x.text} <span class="st ${x.status==='done'?'ONGOING':x.status==='doing'?'PENDING':'DEAD'}">${x.status==='done'?'DONE':x.status==='doing'?'JALAN':'SKIP'}</span></span></div>`).join('')+'</div>';
 h+='<h2>Sorotan</h2>'+G.highlights.map(x=>`<div class="card"><span class="prog">${x.label}</span><div class="title">${x.text}</div></div>`).join('');
 h+='<h2>Deadline terdekat</h2><div class="card feed">'+G.deadlines.map(x=>`<div><time>${x.when}</time><span>${x.what}</span></div>`).join('')+'</div>';
 h+='<h2>Payout nyata</h2><div class="card feed">'+G.payouts.map(x=>`<div><time>${x.when}</time><span>${x.what} — <b style="color:var(--acc)">${x.amount}</b></span></div>`).join('')+'</div>';
@@ -62,6 +63,6 @@ let h=`<h2 style="margin-top:4px">${tab} · ${G.cats[tab]}</h2><div class="chips
 h+='<input placeholder="Cari proyek…" oninput="filter(this.value)"><div class="card" id="list">'+items.map(i=>`<div class="item" data-n="${(i.name+' '+i.code).toLowerCase()}"><span class="code">${i.code}</span><span class="st ${i.status}">${i.status}</span><span>${i.name}</span></div>`).join('')+'</div>';
 el.innerHTML=h}
 function filter(q){document.querySelectorAll('#list .item').forEach(e=>e.classList.toggle('hide',!e.dataset.n.includes(q.toLowerCase())))}
-async function load(){const t=Date.now();BB=await(await fetch('data.json?t='+t)).json();G=await(await fetch('garapan.json?t='+t)).json();render()}
-load();setInterval(load,30000);
+async function load(){const t=Date.now();BB=await(await fetch('data.json?t='+t)).json();G=await(await fetch('garapan.json?t='+t)).json();FEED=await(await fetch('feed.json?t='+t)).json();render()}
+load();setInterval(load,10000);
 </script></body></html>
