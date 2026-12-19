@@ -44,7 +44,7 @@ const tabs=[['home','Ringkasan'],['A','A · Testnet'],['B','B · Points'],['C','
 const stat=x=>`<div class="stat"><b>${x[1]}</b><i>${x[0]}</i></div>`;
 function render(){document.getElementById('tabs').innerHTML=tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';render();window.scrollTo(0,0)">${t[1]}</button>`).join('');
 const el=document.getElementById('app');if(!BB||!G)return;document.getElementById('upd').textContent='update '+G.updated;
-if(tab==='home'){const L=G.loop;let h='<div class="stats">'+[['Loop cycle',L.cycle],['Kategori berikutnya',L.next],['Garapan terindeks',G.items.length],['Laporan bounty',BB.stats.reports_sent],['Cair bounty','$'+BB.stats.paid]].map(stat).join('')+'</div>';
+if(tab==='home'){const L=G.loop;let h='<div class="stats">'+[['Loop cycle',L.cycle],['Kategori berikutnya',L.next],['Garapan terindeks',G.items.length],['Laporan bounty',BB.stats.reports_sent],['Cair bounty','$'+BB.stats.paid],['Cair airdrop','30 USDT+']].map(stat).join('')+'</div>';
 h+=`<h2>Loop sekarang</h2><div class="card"><div class="title">Cycle <b>${L.cycle}</b> · berikutnya kategori <b>${L.next}</b></div><div class="meta">${L.note}</div></div>`;
 h+='<h2>Aktivitas real-time</h2><div class="card feed">'+FEED.map(x=>`<div><time>${x.time} WIB</time><span><b>${x.tag}</b> — ${x.text} <span class="st ${x.status==='done'?'ONGOING':x.status==='doing'?'PENDING':'DEAD'}">${x.status==='done'?'DONE':x.status==='doing'?'JALAN':'SKIP'}</span></span></div>`).join('')+'</div>';
 h+='<h2>Sorotan</h2>'+G.highlights.map(x=>`<div class="card"><span class="prog">${x.label}</span><div class="title">${x.text}</div></div>`).join('');
