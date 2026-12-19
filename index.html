@@ -2,70 +2,91 @@
 <title>Live Monitor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0f17;--card:#121926;--card2:#161f30;--ink:#eef2f7;--mut:#8a97ab;--line:#1f2a3d;--acc:#34d399;--blue:#60a5fa;--amber:#fbbf24;--red:#f87171}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 420px at 85% -10%,#12352455,transparent),radial-gradient(700px 380px at -10% 0,#1e3a5f44,transparent),var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:920px;margin:auto;padding:0 16px}
-header{position:sticky;top:0;z-index:5;background:#0b0f17d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:center;gap:12px;padding:14px 0 10px}
-.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#34d399,#0ea5e9);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 24px #34d39933}
-h1{font-size:19px;margin:0;letter-spacing:-.02em}.sub{color:var(--mut);font-size:12px;margin-top:1px}
-.live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--acc);font-weight:700;background:#34d3991a;border:1px solid #34d39944;padding:6px 12px;border-radius:99px}
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#059669;--blue:#2563eb;--amber:#d97706;--red:#dc2626;--side:#0f172a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.app{display:flex;min-height:100vh}
+aside{width:232px;background:var(--side);color:#cbd5e1;padding:20px 14px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}
+.brand{display:flex;gap:11px;align-items:center;padding:2px 8px 20px;border-bottom:1px solid #1e293b}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#34d399,#0ea5e9);display:grid;place-items:center;font-size:19px}
+.brand b{color:#fff;font-size:16px;display:block}.brand i{font-style:normal;font-size:11.5px;color:#94a3b8}
+.navlabel{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#64748b;margin:20px 10px 8px}
+aside button{display:flex;width:100%;gap:10px;align-items:center;background:transparent;border:0;color:#cbd5e1;font:inherit;font-size:14px;font-weight:500;padding:10px;border-radius:10px;cursor:pointer;text-align:left}
+aside button:hover{background:#1e293b;color:#fff}aside button.on{background:linear-gradient(90deg,#059669,#0ea5e9);color:#fff;font-weight:700}
+.sidefoot{margin-top:auto;background:#1e293b;border-radius:14px;padding:14px;font-size:12.5px;line-height:1.55}
+.sidefoot b{color:#34d399}
+main{flex:1;margin-left:232px;padding:0 26px 56px;min-width:0}
+.topbar{position:sticky;top:0;background:#f8fafcd9;backdrop-filter:blur(12px);display:flex;align-items:center;gap:14px;padding:18px 0 14px;z-index:5}
+.topbar h1{font-size:22px;margin:0;letter-spacing:-.02em}.topbar .sub{color:var(--mut);font-size:13px}
+.live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--acc);font-weight:700;background:#ecfdf5;border:1px solid #a7f3d0;padding:7px 13px;border-radius:99px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:p 1.6s infinite}@keyframes p{50%{opacity:.25}}
-nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
-nav button{white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
-nav button.on{background:linear-gradient(135deg,#34d399,#0ea5e9);color:#04120c;border-color:transparent}
-main{padding:18px 0 56px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px}
-.stat b{font-size:24px;letter-spacing:-.03em;display:block}.stat i{font-style:normal;color:var(--mut);font-size:11.5px}
-h2{font-size:13px;font-weight:800;margin:26px 0 10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.prog{font-weight:700}
-.badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:#fbbf241a;color:var(--amber);border:1px solid #fbbf2444}
-.title{margin:6px 0 4px;line-height:1.45}.meta{color:var(--mut);font-size:13px;line-height:1.55}.meta b{color:var(--acc)}
-.feed div{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;position:relative}
-.feed div:last-child{border:0}.feed time{color:var(--blue);font-weight:700;font-size:12.5px;min-width:74px;padding-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:6px 0 4px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 1px 2px #0f172a08}
+.kpi .lab{color:var(--mut);font-size:12.5px;font-weight:600;display:flex;justify-content:space-between}
+.kpi b{font-size:29px;letter-spacing:-.03em;display:block;margin:7px 0 2px}
+.kpi .delta{font-size:12px;font-weight:700;color:var(--acc)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-top:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px #0f172a08;margin-bottom:14px}
+.panel h2{font-size:15px;margin:0 0 4px}.panel .psub{color:var(--mut);font-size:12.5px;margin-bottom:12px}
+.feed div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.feed div:last-child{border:0}.feed time{color:var(--blue);font-weight:700;font-size:12px;min-width:66px;padding-top:2px}
+.bar{height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#059669,#0ea5e9)}
+.catrow{display:flex;justify-content:space-between;font-size:13px}.catrow b{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--mut);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:9px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line)}tr:last-child td{border:0}
+.st{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;letter-spacing:.03em;white-space:nowrap}
+.ONGOING{background:#ecfdf5;color:var(--acc)}.PENDING{background:#fffbeb;color:var(--amber)}.DEAD,.SKIP{background:#fef2f2;color:var(--red)}.DONE{background:#eff6ff;color:var(--blue)}
+.badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;background:#fffbeb;color:var(--amber);border:1px solid #fde68a}
+.meta{color:var(--mut);font-size:13px;line-height:1.55}.meta b{color:var(--acc)}.title{margin:5px 0;line-height:1.45}
 .chips span{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;margin:0 6px 8px 0;font-size:13px;color:var(--mut)}
-.item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
-.item:last-child{border:0}.code{color:var(--blue);font-weight:800;min-width:48px;font-size:13px}
-.st{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;letter-spacing:.03em}
-.ONGOING{background:#34d3991a;color:var(--acc)}.PENDING{background:#fbbf241a;color:var(--amber)}.DEAD,.SKIP{background:#f871711a;color:var(--red)}.DONE{background:#60a5fa1a;color:var(--blue)}
-input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin-bottom:10px;outline:none}
+input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin-bottom:12px;outline:none}
 input:focus{border-color:var(--acc)}.hide{display:none!important}
-footer{color:var(--mut);font-size:12px;text-align:center;padding:24px}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.feed time{min-width:64px}}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:22px}
+@media(max-width:860px){aside{display:none}main{margin:0;padding:0 14px 48px}.grid{grid-template-columns:1fr}
+.mnav{display:flex!important}}
+.mnav{display:none;gap:6px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}.mnav::-webkit-scrollbar{display:none}
+.mnav button{white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.mnav button.on{background:var(--side);color:#fff}
 </style></head><body>
-<header><div class="wrap">
-<div class="hbar"><div class="logo">🤖</div><div><h1>Live Monitor</h1><div class="sub">Garapan loop & bug bounty · <span id="upd"></span></div></div>
-<div class="live"><span class="dot"></span>LIVE</div></div>
-<nav id="tabs"></nav></div></header>
-<main class="wrap" id="app">Memuat…</main>
-<footer>Loop 24/7 A→B→C→D→E→F→G→K · gratis saja, bayar skip · bug bounty tanpa PoC bukan temuan · refresh otomatis 10 detik</footer>
+<div class="app">
+<aside>
+<div class="brand"><div class="logo">🤖</div><div><b>Live Monitor</b><i>Operations dashboard</i></div></div>
+<div class="navlabel">MENU</div><div id="sidenav"></div>
+<div class="sidefoot"><b>● Loop 24/7 aktif</b><br>Kategori bergilir tiap jam. Gratis saja, bayar skip.</div>
+</aside>
+<main>
+<div class="topbar"><div><h1 id="ptitle">Ringkasan</h1><div class="sub" id="upd"></div></div><div class="live"><span class="dot"></span>LIVE</div></div>
+<nav class="mnav" id="mnav"></nav>
+<div id="app">Memuat…</div>
+<footer>Refresh otomatis 10 detik · detail bug diembargo sampai program mengumumkan perbaikan</footer>
+</main></div>
 <script>
 let tab='home',BB=null,G=null,FEED=[];
-const tabs=[['home','Ringkasan'],['A','A · Testnet'],['B','B · Points'],['C','C · NFT'],['D','D · MiniApp'],['E','E · Giveaway'],['F','F · Claim'],['G','G · Trading'],['K','K · Kerjaan'],['bb','Bug Bounty']];
-const stat=x=>`<div class="stat"><b>${x[1]}</b><i>${x[0]}</i></div>`;
-function render(){document.getElementById('tabs').innerHTML=tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';render();window.scrollTo(0,0)">${t[1]}</button>`).join('');
-const el=document.getElementById('app');if(!BB||!G)return;document.getElementById('upd').textContent='update '+G.updated;
-if(tab==='home'){const L=G.loop;let h='<div class="stats">'+[['Loop cycle',L.cycle],['Kategori berikutnya',L.next],['Garapan terindeks',G.items.length],['Laporan bounty',BB.stats.reports_sent],['Cair bounty','$'+BB.stats.paid],['Cair airdrop','30 USDT+']].map(stat).join('')+'</div>';
-h+=`<h2>Loop sekarang</h2><div class="card"><div class="title">Cycle <b>${L.cycle}</b> · berikutnya kategori <b>${L.next}</b></div><div class="meta">${L.note}</div></div>`;
-h+='<h2>Aktivitas real-time</h2><div class="card feed">'+FEED.map(x=>`<div><time>${x.time} WIB</time><span><b>${x.tag}</b> — ${x.text} <span class="st ${x.status==='done'?'ONGOING':x.status==='doing'?'PENDING':'DEAD'}">${x.status==='done'?'DONE':x.status==='doing'?'JALAN':'SKIP'}</span></span></div>`).join('')+'</div>';
-h+='<h2>Sorotan</h2>'+G.highlights.map(x=>`<div class="card"><span class="prog">${x.label}</span><div class="title">${x.text}</div></div>`).join('');
-h+='<h2>Deadline terdekat</h2><div class="card feed">'+G.deadlines.map(x=>`<div><time>${x.when}</time><span>${x.what}</span></div>`).join('')+'</div>';
-h+='<h2>Payout nyata</h2><div class="card feed">'+G.payouts.map(x=>`<div><time>${x.when}</time><span>${x.what} — <b style="color:var(--acc)">${x.amount}</b></span></div>`).join('')+'</div>';
-h+='<h2>Aktivitas bug bounty</h2><div class="card feed">'+BB.live.slice(0,5).map(x=>`<div><time>${x.time} WIB</time><span>${x.text}</span></div>`).join('')+'</div>';
+const tabs=[['home','📊','Ringkasan'],['A','🧪','A · Testnet'],['B','⭐','B · Points'],['C','🖼️','C · NFT'],['D','🎮','D · MiniApp'],['E','🎁','E · Giveaway'],['F','💰','F · Claim'],['G','📈','G · Trading'],['K','💼','K · Kerjaan'],['bb','🐛','Bug Bounty']];
+const kpi=x=>`<div class="kpi"><div class="lab"><span>${x[0]}</span><span>${x[2]||''}</span></div><b>${x[1]}</b><span class="delta">${x[3]||''}</span></div>`;
+function nav(){const h=tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';render();window.scrollTo(0,0)">${t[1]} ${t[2]}</button>`).join('');
+document.getElementById('sidenav').innerHTML=h;document.getElementById('mnav').innerHTML=h;
+document.getElementById('ptitle').textContent=tabs.find(t=>t[0]===tab)[2]}
+function render(){nav();const el=document.getElementById('app');if(!BB||!G)return;
+document.getElementById('upd').textContent='Update terakhir '+G.updated+' · refresh 10 detik';
+if(tab==='home'){const L=G.loop;
+let h='<div class="kpis">'+[['Loop cycle',L.cycle,'🔄','berikutnya kategori '+L.next],['Garapan terindeks',G.items.length,'🗂️','8 kategori A–K'],['Laporan bounty',BB.stats.reports_sent,'🐛',BB.stats.today+' hari ini'],['Cair bounty','$'+BB.stats.paid,'💵','make.fun'],['Cair airdrop','30 USDT+','🪂','Pancake + lainnya'],['PoC hijau',BB.stats.poc_green,'✅','terverifikasi lokal']].map(kpi).join('')+'</div>';
+h+='<div class="grid"><div class="panel"><h2>Aktivitas real-time</h2><div class="psub">Setiap task selesai langsung masuk sini</div><div class="feed">'+FEED.map(x=>`<div><time>${x.time}</time><span><b>${x.tag}</b> — ${x.text} <span class="st ${x.status==='done'?'ONGOING':x.status==='doing'?'PENDING':'DEAD'}">${x.status==='done'?'DONE':x.status==='doing'?'JALAN':'SKIP'}</span></span></div>`).join('')+'</div></div>';
+h+='<div><div class="panel"><h2>Garapan per kategori</h2><div class="psub">ONGOING dari total terindeks</div>'+Object.keys(G.cats).map(c=>{const tot=G.items.filter(i=>i.cat===c).length,on=(G.counts[c]||{}).ONGOING||0;return `<div class="catrow"><span><b>${c}</b> ${G.cats[c]}</span><span>${on}/${tot}</span></div><div class="bar"><i style="width:${tot?Math.round(on/tot*100):0}%"></i></div>`}).join('')+'</div>';
+h+='<div class="panel"><h2>Deadline terdekat</h2><div class="feed">'+G.deadlines.map(x=>`<div><time>${x.when}</time><span>${x.what}</span></div>`).join('')+'</div></div></div></div>';
+h+='<div class="grid"><div class="panel"><h2>Sorotan</h2>'+G.highlights.map(x=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>${x.label}</b><div class="meta">${x.text}</div></div>`).join('')+'</div>';
+h+='<div class="panel"><h2>Payout nyata</h2><div class="feed">'+G.payouts.map(x=>`<div><time>${x.when}</time><span>${x.what} — <b style="color:var(--acc)">${x.amount}</b></span></div>`).join('')+'</div></div></div>';
 el.innerHTML=h;return}
-if(tab==='bb'){const s=BB.stats;let h='<div class="stats">'+[['Laporan terkirim',s.reports_sent],['Hari ini',s.today],['PoC hijau',s.poc_green],['Program diaudit',s.programs_audited],['Cair','$'+s.paid]].map(stat).join('')+'</div>';
-h+='<h2>Aktivitas terakhir</h2><div class="card feed">'+BB.live.map(x=>`<div><time>${x.time} WIB</time><span>${x.text}</span></div>`).join('')+'</div>';
-h+='<h2>Laporan terkirim</h2>'+BB.reports.map(r=>`<div class="card"><div class="row"><span class="prog">${r.program}</span><span class="badge">${r.severity}</span></div><div class="title">${r.title}</div><div class="meta">Reward <b>${r.reward}</b> · PoC ${r.poc} · ${r.status}</div></div>`).join('');
-h+='<h2>Pipeline audit</h2>'+BB.pipeline.map(r=>`<div class="card"><span class="prog">${r.program}</span><div class="title">${r.state}</div><div class="meta">Berikutnya: ${r.next} · Reward <b>${r.reward}</b></div></div>`).join('');
-h+='<h2>Bersih — 0 temuan</h2><div class="chips">'+BB.clean.map(c=>`<span>${c.program} — ${c.note}</span>`).join('')+'</div>';
-h+='<h2>Antrean berikutnya</h2><div class="chips">'+BB.queue.map(q=>`<span>${q}</span>`).join('')+'</div>';el.innerHTML=h;return}
+if(tab==='bb'){const s=BB.stats;let h='<div class="kpis">'+[['Laporan terkirim',s.reports_sent,'📨',s.today+' hari ini'],['PoC hijau',s.poc_green,'✅',''],['Program diaudit',s.programs_audited,'🔬',''],['Cair','$'+s.paid,'💵','make.fun']].map(kpi).join('')+'</div>';
+h+='<div class="grid"><div class="panel"><h2>Aktivitas terakhir</h2><div class="feed">'+BB.live.map(x=>`<div><time>${x.time}</time><span>${x.text}</span></div>`).join('')+'</div></div>';
+h+='<div class="panel"><h2>Pipeline audit</h2>'+BB.pipeline.map(r=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>${r.program}</b><div class="meta">Reward <b>${r.reward}</b> · detail diembargo</div></div>`).join('')+'</div></div>';
+h+='<div class="panel"><h2>Laporan terkirim</h2><div class="psub">Detail diembargo sampai program mengumumkan perbaikan</div><table><tr><th>Program</th><th>Severity</th><th>Reward</th><th>PoC</th><th>Status</th></tr>'+BB.reports.map(r=>`<tr><td><b>${r.program}</b></td><td><span class="badge">${r.severity}</span></td><td>${r.reward}</td><td>${r.poc}</td><td class="meta">${r.status}</td></tr>`).join('')+'</table></div>';
+h+='<div class="panel"><h2>Bersih — 0 temuan</h2><div class="chips">'+BB.clean.map(c=>`<span>${c.program} — ${c.note}</span>`).join('')+'</div><h2 style="margin-top:16px">Antrean berikutnya</h2><div class="chips">'+BB.queue.map(q=>`<span>${q}</span>`).join('')+'</div></div>';
+el.innerHTML=h;return}
 const items=G.items.filter(i=>i.cat===tab),c=G.counts[tab]||{};
-let h=`<h2 style="margin-top:4px">${tab} · ${G.cats[tab]}</h2><div class="chips">`+Object.entries(c).map(x=>`<span>${x[0]} ${x[1]}</span>`).join('')+'</div>';
-h+='<input placeholder="Cari proyek…" oninput="filter(this.value)"><div class="card" id="list">'+items.map(i=>`<div class="item" data-n="${(i.name+' '+i.code).toLowerCase()}"><span class="code">${i.code}</span><span class="st ${i.status}">${i.status}</span><span>${i.name}</span></div>`).join('')+'</div>';
+let h='<div class="kpis">'+Object.entries(c).map(x=>[x[0],x[1],'','']).map(kpi).join('')+'</div>';
+h+='<div class="panel" style="margin-top:14px"><h2>'+tab+' · '+G.cats[tab]+'</h2><div class="psub">'+items.length+' proyek terindeks</div><input placeholder="Cari proyek…" oninput="filter(this.value)"><table id="list"><tr><th>Kode</th><th>Status</th><th>Proyek</th></tr>'+items.map(i=>`<tr data-n="${(i.name+' '+i.code).toLowerCase()}"><td><b style="color:var(--blue)">${i.code}</b></td><td><span class="st ${i.status}">${i.status}</span></td><td>${i.name}</td></tr>`).join('')+'</table></div>';
 el.innerHTML=h}
-function filter(q){document.querySelectorAll('#list .item').forEach(e=>e.classList.toggle('hide',!e.dataset.n.includes(q.toLowerCase())))}
+function filter(q){document.querySelectorAll('#list tr[data-n]').forEach(e=>e.classList.toggle('hide',!e.dataset.n.includes(q.toLowerCase())))}
 async function load(){const t=Date.now();BB=await(await fetch('data.json?t='+t)).json();G=await(await fetch('garapan.json?t='+t)).json();FEED=await(await fetch('feed.json?t='+t)).json();render()}
 load();setInterval(load,10000);
 </script></body></html>
