@@ -8,6 +8,7 @@ now=datetime.datetime.now(tz).strftime('%H:%M')
 feed=json.load(open('feed.json'))
 feed.insert(0,{"time":now,"tag":sys.argv[1],"text":sys.argv[2],"status":sys.argv[3]})
 json.dump(feed[:200],open('feed.json','w'),ensure_ascii=False)
+g=json.load(open('garapan.json'));g['updated']=datetime.datetime.now(tz).strftime('%d %b %Y %H:%M WIB');json.dump(g,open('garapan.json','w'),ensure_ascii=False)
 PY
 ./check-safe.sh || exit 1
 git add feed.json data.json garapan.json 2>/dev/null

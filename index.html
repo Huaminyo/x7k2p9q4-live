@@ -86,13 +86,13 @@ function render(){
   nav();
   const el=document.getElementById('app');
   if(!BB||!G)return;
-  document.getElementById('upd').textContent='Update terakhir '+G.updated;
+  document.getElementById('upd').textContent='Update terakhir '+(FEED[0]?FEED[0].time+' WIB hari ini':G.updated);
 
   if(tab==='home'){
     const L=G.loop;
     let h='<div class="row row-deck row-cards">';
     h+=kpi('Loop cycle',L.cycle,'ti-refresh','blue','Berikutnya kategori '+L.next);
-    h+=kpi('Garapan terindeks',G.items.length,'ti-folders','azure','8 kategori A–K');
+    h+=kpi('Garapan terindeks',G.items.length,'ti-folders','azure','9 kategori A–L');
     h+=kpi('Laporan bounty',BB.stats.reports_sent,'ti-bug','purple',BB.stats.today+' hari ini');
     h+=kpi('Cair bounty','$'+BB.stats.paid,'ti-cash','green','make.fun');
     h+=kpi('Cair airdrop','30 USDT+','ti-parachute','teal','Pancake + lainnya');
