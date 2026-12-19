@@ -69,7 +69,7 @@
 <script src="assets/tabler.min.js"></script>
 <script>
 let tab='home',BB=null,G=null,FEED=[];
-const tabs=[['home','ti-layout-dashboard','Ringkasan'],['A','ti-flask','A · Testnet'],['B','ti-star','B · Points'],['C','ti-photo','C · NFT'],['D','ti-device-gamepad-2','D · MiniApp'],['E','ti-gift','E · Giveaway'],['F','ti-cash','F · Claim'],['G','ti-chart-line','G · Trading'],['K','ti-briefcase','K · Kerjaan'],['L','ti-bug','L · Bug Bounty'],['bb','ti-shield-lock','Laporan Bounty']];
+const tabs=[['home','ti-layout-dashboard','Ringkasan'],['live','ti-activity','Real-time'],['cats','ti-chart-bar','Kategori'],['deadline','ti-calendar-event','Deadline'],['payout','ti-cash','Penghasilan'],['A','ti-flask','A · Testnet'],['B','ti-star','B · Points'],['C','ti-photo','C · NFT'],['D','ti-device-gamepad-2','D · MiniApp'],['E','ti-gift','E · Giveaway'],['F','ti-cash','F · Claim'],['G','ti-chart-line','G · Trading'],['K','ti-briefcase','K · Kerjaan'],['L','ti-bug','L · Bug Bounty'],['bb','ti-shield-lock','Laporan Bounty']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function go(t){tab=t;render();window.scrollTo(0,0)}
 function nav(){
@@ -97,30 +97,43 @@ function render(){
     h+=kpi('Cair bounty','$'+BB.stats.paid,'ti-cash','green','make.fun');
     h+=kpi('Cair airdrop','30 USDT+','ti-parachute','teal','Pancake + lainnya');
     h+=kpi('PoC hijau',BB.stats.poc_green,'ti-circle-check','lime','Terverifikasi lokal');
-    h+='</div><div class="row row-deck row-cards mt-1">';
+    h+='</div>';
+    h+='<div class="card mt-3"><div class="card-header"><h3 class="card-title">Sorotan</h3></div><div class="list-group list-group-flush">';
+    h+=G.highlights.map(x=>`<div class="list-group-item"><strong>${esc(x.label)}</strong><div class="text-secondary small">${esc(x.text)}</div></div>`).join('');
+    h+='</div></div>';
+    el.innerHTML=h;return;
+  }
 
-    /* Timeline: komponen timeline Tabler */
-    h+='<div class="col-lg-8"><div class="card"><div class="card-header"><h3 class="card-title">Aktivitas real-time</h3></div><div class="card-body"><ul class="timeline">';
+  if(tab==='live'){
+    let h='<div class="card"><div class="card-header"><h3 class="card-title">Aktivitas real-time</h3></div><div class="card-body"><ul class="timeline">';
     h+=FEED.map(x=>`<li class="timeline-event"><div class="timeline-event-icon ${x.status==='done'?'bg-green-lt':x.status==='doing'?'bg-yellow-lt':'bg-red-lt'}"><i class="ti ${x.status==='done'?'ti-check':x.status==='doing'?'ti-loader':'ti-x'}"></i></div><div class="card timeline-event-card"><div class="card-body"><div class="text-secondary float-end">${esc(x.time)} WIB</div><h4>${esc(x.tag)} ${feedBadge(x.status)}</h4><p class="text-secondary mb-0">${esc(x.text)}</p></div></div></li>`).join('');
-    h+='</ul></div></div></div>';
+    h+='</ul></div></div>';
+    el.innerHTML=h;return;
+  }
 
-    h+='<div class="col-lg-4"><div class="row row-cards"><div class="col-12"><div class="card"><div class="card-header"><h3 class="card-title">Garapan per kategori</h3></div><div class="card-body">';
+  if(tab==='cats'){
+    let h='<div class="card"><div class="card-header"><h3 class="card-title">Garapan per kategori</h3></div><div class="card-body">';
     h+=Object.keys(G.cats).map(c=>{
       const tot=G.items.filter(i=>i.cat===c).length,on=(G.counts[c]||{}).ONGOING||0,pct=tot?Math.round(on/tot*100):0;
       return `<div class="d-flex justify-content-between small"><span><strong>${c}</strong> ${esc(G.cats[c])}</span><span class="text-secondary">${on}/${tot} ongoing</span></div><div class="progress progress-sm mb-3"><div class="progress-bar bg-green" style="width:${pct}%"></div></div>`;
     }).join('');
-    h+='</div></div></div>';
+    h+='</div></div>';
+    el.innerHTML=h;return;
+  }
 
-    h+='<div class="col-12"><div class="card"><div class="card-header"><h3 class="card-title">Deadline terdekat</h3></div><div class="list-group list-group-flush">';
+  if(tab==='deadline'){
+    let h='<div class="card"><div class="card-header"><h3 class="card-title">Deadline terdekat</h3></div><div class="list-group list-group-flush">';
     h+=G.deadlines.map(x=>`<div class="list-group-item"><div class="row align-items-center"><div class="col-auto"><span class="badge bg-blue-lt">${esc(x.when)}</span></div><div class="col">${esc(x.what)}</div></div></div>`).join('');
-    h+='</div></div></div></div></div></div>';
+    h+='</div></div>';
+    el.innerHTML=h;return;
+  }
 
-    h+='<div class="row row-deck row-cards mt-1"><div class="col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title">Sorotan</h3></div><div class="list-group list-group-flush">';
-    h+=G.highlights.map(x=>`<div class="list-group-item"><strong>${esc(x.label)}</strong><div class="text-secondary small">${esc(x.text)}</div></div>`).join('');
+  if(tab==='payout'){
+    let h='';
     const payGroup=(title,cat,total)=>{let s='<div class="card-header"><h3 class="card-title">'+title+'</h3><div class="card-actions text-green fw-bold">'+esc(total)+'</div></div><div class="list-group list-group-flush">';
       s+=G.payouts.filter(x=>x.cat===cat).map(x=>`<div class="list-group-item"><div class="d-flex justify-content-between"><strong>${esc(x.what)}</strong><strong class="${x.status==='cair'?'text-green':'text-yellow'}">${esc(x.amount)}</strong></div><div class="text-secondary small">${esc(x.when)} · <span class="badge ${x.status==='cair'?'bg-green-lt':'bg-yellow-lt'}">${esc(x.status.toUpperCase())}</span></div><div class="small mt-1">${esc(x.detail||'')}</div>${x.tx?`<div class="small mt-1">Tx: <a href="${esc(x.explorer)}" target="_blank" rel="noopener">${esc(x.tx.slice(0,10))}…${esc(x.tx.slice(-8))}</a> <span class="text-secondary">(klik untuk cek di explorer)</span></div>`:''}</div>`).join('');
       return s+'</div>';};
-    h+='</div></div></div><div class="col-lg-6"><div class="card">'+payGroup('Cair Airdrop','airdrop',G.payout_totals.airdrop)+payGroup('Cair Bounty','bounty',G.payout_totals.bounty)+payGroup('Belum cair / unsold','pending',G.payout_totals.pending)+'</div></div></div>';
+    h+='<div class="card">'+payGroup('Cair Airdrop','airdrop',G.payout_totals.airdrop)+payGroup('Cair Bounty','bounty',G.payout_totals.bounty)+payGroup('Belum cair / unsold','pending',G.payout_totals.pending)+'</div>';
     el.innerHTML=h;return;
   }
 
