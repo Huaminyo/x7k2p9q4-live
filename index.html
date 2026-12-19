@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f172a"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Live Monitor</title>
 <!-- Tabler template asli: https://tabler.io / github.com/tabler/tabler (MIT) -->
 <link rel="stylesheet" href="assets/tabler.min.css">
@@ -168,5 +168,5 @@ async function load(){
 }
 load();setInterval(load,10000);
 </script>
-</body>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script></body>
 </html>
