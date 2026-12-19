@@ -7,6 +7,23 @@
 <!-- Tabler template asli: https://tabler.io / github.com/tabler/tabler (MIT) -->
 <link rel="stylesheet" href="assets/tabler.min.css">
 <link rel="stylesheet" href="assets/tabler-icons.min.css">
+<style>
+@media (max-width:991.98px){
+  .navbar-vertical .nav-link{min-height:44px;display:flex;align-items:center}
+  .page-header{margin-top:.5rem}
+  .card-header{flex-wrap:wrap;gap:.25rem}
+  .timeline{padding-left:1.25rem}
+  .timeline-event-card .card-body{padding:.75rem}
+  .table td,.table th{white-space:nowrap}
+  .list-group-item{overflow-wrap:anywhere}
+}
+@media (max-width:575.98px){
+  .container-xl{padding-left:.75rem;padding-right:.75rem}
+  .page-title{font-size:1.35rem}
+  .card-body{padding:.85rem}
+  .avatar{width:2rem;height:2rem}
+}
+</style>
 </head>
 <body>
 <div class="page">
@@ -45,7 +62,7 @@
             <div class="page-pretitle" id="upd">Memuat…</div>
             <h2 class="page-title" id="ptitle">Ringkasan</h2><div class="text-secondary">Garapan, bug bounty & loker Karmin — dikerjakan Otomuse 24/7</div>
           </div>
-          <div class="col-auto ms-auto d-print-none">
+          <div class="col-12 col-sm-auto ms-sm-auto d-print-none">
             <span class="badge bg-green-lt"><span class="status-dot status-dot-animated bg-green me-1"></span>LIVE · refresh 10 detik</span>
           </div>
         </div>
@@ -71,14 +88,14 @@
 let tab='home',BB=null,G=null,FEED=[];
 const tabs=[['home','ti-layout-dashboard','Ringkasan'],['live','ti-activity','Real-time'],['cats','ti-chart-bar','Kategori'],['deadline','ti-calendar-event','Deadline'],['payout','ti-cash','Penghasilan'],['A','ti-flask','A · Testnet'],['B','ti-star','B · Points'],['C','ti-photo','C · NFT'],['D','ti-device-gamepad-2','D · MiniApp'],['E','ti-gift','E · Giveaway'],['F','ti-cash','F · Claim'],['G','ti-chart-line','G · Trading'],['K','ti-briefcase','K · Kerjaan'],['L','ti-bug','L · Bug Bounty'],['bb','ti-shield-lock','Laporan Bounty']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function go(t){tab=t;render();window.scrollTo(0,0)}
+function go(t){tab=t;render();window.scrollTo(0,0);const m=document.getElementById('sidebar-menu');if(m&&window.innerWidth<992){m.classList.remove('show')}}
 function nav(){
   document.getElementById('sidenav').innerHTML=tabs.map(t=>
     `<li class="nav-item"><a class="nav-link ${tab===t[0]?'active':''}" href="#" onclick="go('${t[0]}');return false"><span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ${t[1]}"></i></span><span class="nav-link-title">${t[2]}</span></a></li>`).join('');
   document.getElementById('ptitle').textContent=tabs.find(t=>t[0]===tab)[2];
 }
 /* KPI card: komponen card Tabler */
-const kpi=(label,value,icon,color,sub)=>`<div class="col-sm-6 col-lg-4 col-xl-2"><div class="card card-sm"><div class="card-body"><div class="row align-items-center"><div class="col-auto"><span class="bg-${color} text-white avatar"><i class="ti ${icon}"></i></span></div><div class="col"><div class="font-weight-medium">${esc(value)}</div><div class="text-secondary">${esc(label)}</div></div></div>${sub?`<div class="text-secondary small mt-2">${esc(sub)}</div>`:''}</div></div></div>`;
+const kpi=(label,value,icon,color,sub)=>`<div class="col-6 col-lg-4 col-xl-2"><div class="card card-sm"><div class="card-body"><div class="row align-items-center"><div class="col-auto"><span class="bg-${color} text-white avatar"><i class="ti ${icon}"></i></span></div><div class="col"><div class="font-weight-medium">${esc(value)}</div><div class="text-secondary">${esc(label)}</div></div></div>${sub?`<div class="text-secondary small mt-2">${esc(sub)}</div>`:''}</div></div></div>`;
 const stBadge=s=>{const m={ONGOING:'bg-green-lt',PENDING:'bg-yellow-lt',DEAD:'bg-red-lt',SKIP:'bg-red-lt',DONE:'bg-blue-lt'};return `<span class="badge ${m[s]||'bg-secondary-lt'}">${esc(s)}</span>`};
 const feedBadge=s=>s==='done'?'<span class="badge bg-green-lt">DONE</span>':s==='doing'?'<span class="badge bg-yellow-lt">JALAN</span>':'<span class="badge bg-red-lt">SKIP</span>';
 
@@ -106,7 +123,7 @@ function render(){
 
   if(tab==='live'){
     let h='<div class="card"><div class="card-header"><h3 class="card-title">Aktivitas real-time</h3></div><div class="card-body"><ul class="timeline">';
-    h+=FEED.map(x=>`<li class="timeline-event"><div class="timeline-event-icon ${x.status==='done'?'bg-green-lt':x.status==='doing'?'bg-yellow-lt':'bg-red-lt'}"><i class="ti ${x.status==='done'?'ti-check':x.status==='doing'?'ti-loader':'ti-x'}"></i></div><div class="card timeline-event-card"><div class="card-body"><div class="text-secondary float-end">${esc(x.time)} WIB</div><h4>${esc(x.tag)} ${feedBadge(x.status)}</h4><p class="text-secondary mb-0">${esc(x.text)}</p></div></div></li>`).join('');
+    h+=FEED.map(x=>`<li class="timeline-event"><div class="timeline-event-icon ${x.status==='done'?'bg-green-lt':x.status==='doing'?'bg-yellow-lt':'bg-red-lt'}"><i class="ti ${x.status==='done'?'ti-check':x.status==='doing'?'ti-loader':'ti-x'}"></i></div><div class="card timeline-event-card"><div class="card-body"><div class="text-secondary float-sm-end small">${esc(x.time)} WIB</div><h4>${esc(x.tag)} ${feedBadge(x.status)}</h4><p class="text-secondary mb-0">${esc(x.text)}</p></div></div></li>`).join('');
     h+='</ul></div></div>';
     el.innerHTML=h;return;
   }
@@ -131,7 +148,7 @@ function render(){
   if(tab==='payout'){
     let h='';
     const payGroup=(title,cat,total)=>{let s='<div class="card-header"><h3 class="card-title">'+title+'</h3><div class="card-actions text-green fw-bold">'+esc(total)+'</div></div><div class="list-group list-group-flush">';
-      s+=G.payouts.filter(x=>x.cat===cat).map(x=>`<div class="list-group-item"><div class="d-flex justify-content-between"><strong>${esc(x.what)}</strong><strong class="${x.status==='cair'?'text-green':'text-yellow'}">${esc(x.amount)}</strong></div><div class="text-secondary small">${esc(x.when)} · <span class="badge ${x.status==='cair'?'bg-green-lt':'bg-yellow-lt'}">${esc(x.status.toUpperCase())}</span></div><div class="small mt-1">${esc(x.detail||'')}</div>${x.tx?`<div class="small mt-1">Tx: <a href="${esc(x.explorer)}" target="_blank" rel="noopener">${esc(x.tx.slice(0,10))}…${esc(x.tx.slice(-8))}</a> <span class="text-secondary">(klik untuk cek di explorer)</span></div>`:''}</div>`).join('');
+      s+=G.payouts.filter(x=>x.cat===cat).map(x=>`<div class="list-group-item"><div class="d-flex flex-wrap justify-content-between gap-2"><strong class="text-break">${esc(x.what)}</strong><strong class="${x.status==='cair'?'text-green':'text-yellow'}">${esc(x.amount)}</strong></div><div class="text-secondary small">${esc(x.when)} · <span class="badge ${x.status==='cair'?'bg-green-lt':'bg-yellow-lt'}">${esc(x.status.toUpperCase())}</span></div><div class="small mt-1">${esc(x.detail||'')}</div>${x.tx?`<div class="small mt-1">Tx: <a href="${esc(x.explorer)}" target="_blank" rel="noopener">${esc(x.tx.slice(0,10))}…${esc(x.tx.slice(-8))}</a> <span class="text-secondary">(klik untuk cek di explorer)</span></div>`:''}</div>`).join('');
       return s+'</div>';};
     h+='<div class="card">'+payGroup('Cair Airdrop','airdrop',G.payout_totals.airdrop)+payGroup('Cair Bounty','bounty',G.payout_totals.bounty)+payGroup('Belum cair / unsold','pending',G.payout_totals.pending)+'</div>';
     el.innerHTML=h;return;
