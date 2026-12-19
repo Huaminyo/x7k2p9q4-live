@@ -1,8 +1,8 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Live Monitor</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/css/tabler.min.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#059669;--blue:#2563eb;--amber:#d97706;--red:#dc2626;--side:#0f172a}
+:root{--bg:#f6f8fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#059669;--blue:#2563eb;--amber:#d97706;--red:#dc2626;--side:#0f172a}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .app{display:flex;min-height:100vh}
 aside{width:232px;background:var(--side);color:#cbd5e1;padding:20px 14px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}
@@ -20,12 +20,12 @@ main{flex:1;margin-left:232px;padding:0 26px 56px;min-width:0}
 .live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--acc);font-weight:700;background:#ecfdf5;border:1px solid #a7f3d0;padding:7px 13px;border-radius:99px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:p 1.6s infinite}@keyframes p{50%{opacity:.25}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:6px 0 4px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 1px 2px #0f172a08}
+.kpi{background:var(--card);box-shadow:0 2px 8px #0f172a0d;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:0 1px 2px #0f172a08}
 .kpi .lab{color:var(--mut);font-size:12.5px;font-weight:600;display:flex;justify-content:space-between}
 .kpi b{font-size:29px;letter-spacing:-.03em;display:block;margin:7px 0 2px}
 .kpi .delta{font-size:12px;font-weight:700;color:var(--acc)}
 .grid{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-top:14px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px #0f172a08;margin-bottom:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 2px #0f172a08;margin-bottom:14px}
 .panel h2{font-size:15px;margin:0 0 4px}.panel .psub{color:var(--mut);font-size:12.5px;margin-bottom:12px}
 .feed div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
 .feed div:last-child{border:0}.feed time{color:var(--blue);font-weight:700;font-size:12px;min-width:66px;padding-top:2px}
