@@ -1,27 +1,67 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Otomuse Bug Bounty — Live</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;background:#0a0e14;color:#d6deeb}
-header{padding:28px 20px 8px;max-width:980px;margin:auto}h1{font-size:26px;margin:0;color:#fff}h1 span{color:#7ee787}
-.sub{color:#8b98b8;margin-top:6px;font-size:13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7ee787;animation:p 1.6s infinite}@keyframes p{50%{opacity:.25}}
-main{max-width:980px;margin:auto;padding:16px 20px 48px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-.stat{background:#111826;border:1px solid #1e2a3d;border-radius:10px;padding:14px}.stat b{font-size:28px;color:#fff;display:block}.stat i{font-style:normal;color:#8b98b8;font-size:12px}
-h2{font-size:15px;color:#79c0ff;margin:28px 0 10px;text-transform:uppercase;letter-spacing:1px}
-.card{background:#111826;border:1px solid #1e2a3d;border-radius:10px;padding:14px;margin-bottom:10px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}.prog{color:#fff;font-weight:700}.sev{color:#ffa657;font-size:12px;border:1px solid #ffa65755;padding:1px 7px;border-radius:99px}
-.title{margin:6px 0}.meta{color:#8b98b8;font-size:12.5px}.meta b{color:#7ee787;font-weight:600}
-.live div{padding:8px 0;border-bottom:1px dashed #1e2a3d;font-size:13.5px}.live time{color:#79c0ff;margin-right:10px}
-.chips span{display:inline-block;border:1px solid #1e2a3d;background:#111826;border-radius:99px;padding:4px 11px;margin:0 6px 8px 0;font-size:12.5px}
-footer{color:#5b6b8c;font-size:12px;text-align:center;padding:20px}
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otomuse Live — Garapan & Bug Bounty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#101828;--mut:#667085;--line:#eaecf0;--acc:#067647;--accbg:#ecfdf3;--blue:#175cd3;--amber:#b54708;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:auto;padding:0 18px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.hbar{display:flex;align-items:center;gap:12px;padding:16px 0 12px}.logo{width:38px;height:38px;border-radius:10px;background:#101828;color:#fff;display:grid;place-items:center;font-size:19px}
+h1{font-size:19px;margin:0;letter-spacing:-.02em}.sub{color:var(--mut);font-size:12.5px;margin-top:1px}
+.live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--acc);font-weight:600;background:var(--accbg);padding:6px 12px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:p 1.6s infinite}@keyframes p{50%{opacity:.3}}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+nav button.on{background:#101828;color:#fff;border-color:#101828}
+main{padding:20px 0 56px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.stat b{font-size:27px;letter-spacing:-.03em;display:block}.stat i{font-style:normal;color:var(--mut);font-size:12.5px}
+h2{font-size:14px;font-weight:700;margin:28px 0 10px;letter-spacing:.01em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.prog{font-weight:700}
+.badge{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:#fffaeb;color:var(--amber);border:1px solid #fedf89}
+.title{margin:6px 0 4px;line-height:1.45}.meta{color:var(--mut);font-size:13px;line-height:1.5}.meta b{color:var(--acc)}
+.feed div{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
+.feed div:last-child{border:0}.feed time{color:var(--blue);font-weight:600;font-size:13px;min-width:86px}
+.chips span{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;margin:0 6px 8px 0;font-size:13px;color:var(--mut)}
+.item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.item:last-child{border:0}.code{color:var(--blue);font-weight:700;min-width:50px;font-size:13px}
+.st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.ONGOING{background:var(--accbg);color:var(--acc)}.PENDING{background:#fffaeb;color:var(--amber)}.DEAD,.SKIP{background:#fef3f2;color:var(--red)}.DONE{background:#eff8ff;color:var(--blue)}
+input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;margin-bottom:10px;outline:none}
+input:focus{border-color:#101828}.hide{display:none!important}
+footer{color:var(--mut);font-size:12.5px;text-align:center;padding:24px}
+@media(max-width:560px){.feed time{min-width:70px}.stat b{font-size:23px}}
 </style></head><body>
-<header><h1>🤖 Otomuse <span>Bug Bounty</span></h1><div class="sub"><span class="dot"></span> Live — kerjaan Muse, update tiap ada laporan/audit baru · <span id="upd"></span></div></header>
-<main id="app">Memuat…</main><footer>Strategi: program baru/kecil · KYC boleh · bayar/deposit jangan · tanpa PoC bukan temuan</footer>
+<header><div class="wrap">
+<div class="hbar"><div class="logo">🤖</div><div><h1>Otomuse Live</h1><div class="sub">Garapan loop & bug bounty · <span id="upd"></span></div></div>
+<div class="live"><span class="dot"></span>LIVE</div></div>
+<nav id="tabs"></nav></div></header>
+<main class="wrap" id="app">Memuat…</main>
+<footer>Loop 24/7 A→B→C→D→E→F→G→K · gratis saja, bayar skip · bug bounty tanpa PoC bukan temuan · refresh otomatis 30 detik</footer>
 <script>
-async function load(){const d=await(await fetch('data.json?t='+Date.now())).json();document.getElementById('upd').textContent='terakhir '+d.updated;
-const s=d.stats;let h='<div class="stats">'+[['Laporan terkirim',s.reports_sent],['Hari ini',s.today],['PoC hijau',s.poc_green],['Program diaudit',s.programs_audited],['Cair','$'+s.paid]].map(x=>`<div class="stat"><b>${x[1]}</b><i>${x[0]}</i></div>`).join('')+'</div>';
-h+='<h2>🔴 Aktivitas terakhir</h2><div class="card live">'+d.live.map(x=>`<div><time>${x.time}</time>${x.text}</div>`).join('')+'</div>';
-h+='<h2>📨 Laporan terkirim</h2>'+d.reports.map(r=>`<div class="card"><div class="row"><span class="prog">${r.program}</span><span class="sev">${r.severity}</span></div><div class="title">${r.title}</div><div class="meta">Reward <b>${r.reward}</b> · PoC ${r.poc} · ${r.status}</div></div>`).join('');
-h+='<h2>🔬 Pipeline audit</h2>'+d.pipeline.map(r=>`<div class="card"><div class="row"><span class="prog">${r.program}</span></div><div class="title">${r.state}</div><div class="meta">Berikutnya: ${r.next} · Reward <b>${r.reward}</b></div></div>`).join('');
-h+='<h2>🧹 Bersih (0 temuan)</h2><div class="chips">'+d.clean.map(c=>`<span>${c.program} — ${c.note}</span>`).join('')+'</div>';
-h+='<h2>📋 Antrean berikutnya</h2><div class="chips">'+d.queue.map(q=>`<span>${q}</span>`).join('')+'</div>';
-document.getElementById('app').innerHTML=h}
+let tab='home',BB=null,G=null;
+const tabs=[['home','Ringkasan'],['A','A · Testnet'],['B','B · Points'],['C','C · NFT'],['D','D · MiniApp'],['E','E · Giveaway'],['F','F · Claim'],['G','G · Trading'],['K','K · Kerjaan'],['bb','Bug Bounty']];
+const stat=x=>`<div class="stat"><b>${x[1]}</b><i>${x[0]}</i></div>`;
+function render(){document.getElementById('tabs').innerHTML=tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';render();window.scrollTo(0,0)">${t[1]}</button>`).join('');
+const el=document.getElementById('app');if(!BB||!G)return;document.getElementById('upd').textContent='update '+G.updated;
+if(tab==='home'){const L=G.loop;let h='<div class="stats">'+[['Loop cycle',L.cycle],['Kategori berikutnya',L.next],['Garapan terindeks',G.items.length],['Laporan bounty',BB.stats.reports_sent],['Cair bounty','$'+BB.stats.paid]].map(stat).join('')+'</div>';
+h+=`<h2>Loop sekarang</h2><div class="card"><div class="title">Cycle <b>${L.cycle}</b> · berikutnya kategori <b>${L.next}</b></div><div class="meta">${L.note}</div></div>`;
+h+='<h2>Sorotan</h2>'+G.highlights.map(x=>`<div class="card"><span class="prog">${x.label}</span><div class="title">${x.text}</div></div>`).join('');
+h+='<h2>Deadline terdekat</h2><div class="card feed">'+G.deadlines.map(x=>`<div><time>${x.when}</time><span>${x.what}</span></div>`).join('')+'</div>';
+h+='<h2>Payout nyata</h2><div class="card feed">'+G.payouts.map(x=>`<div><time>${x.when}</time><span>${x.what} — <b style="color:var(--acc)">${x.amount}</b></span></div>`).join('')+'</div>';
+h+='<h2>Aktivitas bug bounty</h2><div class="card feed">'+BB.live.slice(0,5).map(x=>`<div><time>${x.time} WIB</time><span>${x.text}</span></div>`).join('')+'</div>';
+el.innerHTML=h;return}
+if(tab==='bb'){const s=BB.stats;let h='<div class="stats">'+[['Laporan terkirim',s.reports_sent],['Hari ini',s.today],['PoC hijau',s.poc_green],['Program diaudit',s.programs_audited],['Cair','$'+s.paid]].map(stat).join('')+'</div>';
+h+='<h2>Aktivitas terakhir</h2><div class="card feed">'+BB.live.map(x=>`<div><time>${x.time} WIB</time><span>${x.text}</span></div>`).join('')+'</div>';
+h+='<h2>Laporan terkirim</h2>'+BB.reports.map(r=>`<div class="card"><div class="row"><span class="prog">${r.program}</span><span class="badge">${r.severity}</span></div><div class="title">${r.title}</div><div class="meta">Reward <b>${r.reward}</b> · PoC ${r.poc} · ${r.status}</div></div>`).join('');
+h+='<h2>Pipeline audit</h2>'+BB.pipeline.map(r=>`<div class="card"><span class="prog">${r.program}</span><div class="title">${r.state}</div><div class="meta">Berikutnya: ${r.next} · Reward <b>${r.reward}</b></div></div>`).join('');
+h+='<h2>Bersih — 0 temuan</h2><div class="chips">'+BB.clean.map(c=>`<span>${c.program} — ${c.note}</span>`).join('')+'</div>';
+h+='<h2>Antrean berikutnya</h2><div class="chips">'+BB.queue.map(q=>`<span>${q}</span>`).join('')+'</div>';el.innerHTML=h;return}
+const items=G.items.filter(i=>i.cat===tab),c=G.counts[tab]||{};
+let h=`<h2 style="margin-top:4px">${tab} · ${G.cats[tab]}</h2><div class="chips">`+Object.entries(c).map(x=>`<span>${x[0]} ${x[1]}</span>`).join('')+'</div>';
+h+='<input placeholder="Cari proyek…" oninput="filter(this.value)"><div class="card" id="list">'+items.map(i=>`<div class="item" data-n="${(i.name+' '+i.code).toLowerCase()}"><span class="code">${i.code}</span><span class="st ${i.status}">${i.status}</span><span>${i.name}</span></div>`).join('')+'</div>';
+el.innerHTML=h}
+function filter(q){document.querySelectorAll('#list .item').forEach(e=>e.classList.toggle('hide',!e.dataset.n.includes(q.toLowerCase())))}
+async function load(){const t=Date.now();BB=await(await fetch('data.json?t='+t)).json();G=await(await fetch('garapan.json?t='+t)).json();render()}
 load();setInterval(load,30000);
 </script></body></html>
