@@ -104,16 +104,16 @@ function render(){
     h+=FEED.map(x=>`<li class="timeline-event"><div class="timeline-event-icon ${x.status==='done'?'bg-green-lt':x.status==='doing'?'bg-yellow-lt':'bg-red-lt'}"><i class="ti ${x.status==='done'?'ti-check':x.status==='doing'?'ti-loader':'ti-x'}"></i></div><div class="card timeline-event-card"><div class="card-body"><div class="text-secondary float-end">${esc(x.time)} WIB</div><h4>${esc(x.tag)} ${feedBadge(x.status)}</h4><p class="text-secondary mb-0">${esc(x.text)}</p></div></div></li>`).join('');
     h+='</ul></div></div></div>';
 
-    h+='<div class="col-lg-4"><div class="card mb-3"><div class="card-header"><h3 class="card-title">Garapan per kategori</h3></div><div class="card-body">';
+    h+='<div class="col-lg-4"><div class="row row-cards"><div class="col-12"><div class="card"><div class="card-header"><h3 class="card-title">Garapan per kategori</h3></div><div class="card-body">';
     h+=Object.keys(G.cats).map(c=>{
       const tot=G.items.filter(i=>i.cat===c).length,on=(G.counts[c]||{}).ONGOING||0,pct=tot?Math.round(on/tot*100):0;
       return `<div class="d-flex justify-content-between small"><span><strong>${c}</strong> ${esc(G.cats[c])}</span><span class="text-secondary">${on}/${tot} ongoing</span></div><div class="progress progress-sm mb-3"><div class="progress-bar bg-green" style="width:${pct}%"></div></div>`;
     }).join('');
-    h+='</div></div>';
+    h+='</div></div></div>';
 
-    h+='<div class="card"><div class="card-header"><h3 class="card-title">Deadline terdekat</h3></div><div class="list-group list-group-flush">';
+    h+='<div class="col-12"><div class="card"><div class="card-header"><h3 class="card-title">Deadline terdekat</h3></div><div class="list-group list-group-flush">';
     h+=G.deadlines.map(x=>`<div class="list-group-item"><div class="row align-items-center"><div class="col-auto"><span class="badge bg-blue-lt">${esc(x.when)}</span></div><div class="col">${esc(x.what)}</div></div></div>`).join('');
-    h+='</div></div></div></div>';
+    h+='</div></div></div></div></div></div>';
 
     h+='<div class="row row-deck row-cards mt-1"><div class="col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title">Sorotan</h3></div><div class="list-group list-group-flush">';
     h+=G.highlights.map(x=>`<div class="list-group-item"><strong>${esc(x.label)}</strong><div class="text-secondary small">${esc(x.text)}</div></div>`).join('');
