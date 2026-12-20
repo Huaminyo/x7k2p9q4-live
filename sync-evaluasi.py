@@ -112,6 +112,7 @@ def main():
             'last': last,
             'days_since': (21 - last) if last else 8,
             'reason': reason_of(it['rest']),
+            'masalah_kita': '[MASALAH-KITA]' in it['rest'],
         })
 
     order = {'A': 0, 'B': 1, 'C': 2, 'D': 3, 'E': 4, 'F': 5, 'G': 6, 'K': 7, 'L': 8}
@@ -123,6 +124,8 @@ def main():
         'active': len(rows),
         'ongoing': sum(1 for r in rows if r['status'] == 'ONGOING'),
         'pending': sum(1 for r in rows if r['status'] == 'PENDING'),
+        'pending_masalah_kita': sum(1 for r in rows if r['status'] == 'PENDING' and r['masalah_kita']),
+        'pending_antre': sum(1 for r in rows if r['status'] == 'PENDING' and not r['masalah_kita']),
         'kerja_20': per_day['20'].get('kerja', 0),
         'tidak_20': per_day['20'].get('tidak', 0),
         'streak2': sum(1 for r in rows if r['streak'] >= 2),
@@ -130,7 +133,7 @@ def main():
         'never': sum(1 for r in rows if r['last'] is None),
         'per_day': per_day,
         'worst': [{'code': r['code'], 'name': r['name'], 'streak': r['streak'],
-                   'last': r['last'], 'reason': r['reason']} for r in rows[:10]],
+                   'last': r['last'], 'reason': r['reason'], 'masalah_kita': r['masalah_kita']} for r in rows[:10]],
     }
     out = {'updated': datetime.datetime.now(tz).strftime('%d %b %Y %H:%M WIB'),
            'days': DAYS, 'summary': summary, 'rows': rows}
