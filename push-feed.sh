@@ -6,6 +6,7 @@ import json,sys,datetime
 tz=datetime.timezone(datetime.timedelta(hours=7))
 now=datetime.datetime.now(tz).strftime('%H:%M')
 feed=json.load(open('feed.json'))
+feed=[x for x in feed if not (x.get('tag')==sys.argv[1] and x.get('text')==sys.argv[2])]
 feed.insert(0,{"time":now,"tag":sys.argv[1],"text":sys.argv[2],"status":sys.argv[3]})
 json.dump(feed[:200],open('feed.json','w'),ensure_ascii=False)
 g=json.load(open('garapan.json'));g['updated']=datetime.datetime.now(tz).strftime('%d %b %Y %H:%M WIB');json.dump(g,open('garapan.json','w'),ensure_ascii=False)
